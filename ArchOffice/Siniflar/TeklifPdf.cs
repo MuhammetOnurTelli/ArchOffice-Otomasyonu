@@ -8,7 +8,7 @@ namespace ArchOffice
 {
     public static class TeklifPdf
     {
-        // Ofis adını buradan değiştir
+        
         private const string OfisAdi = "ARCHOFFICE MİMARLIK";
 
         public static void Olustur(int teklifId, string dosyaYolu)
@@ -40,7 +40,17 @@ namespace ArchOffice
 
             double sol = 40, sag = sayfa.Width.Point - 40, y = 50;
 
-            g.DrawString(OfisAdi, fBaslik, koyu, sol, y);
+            g.DrawString(Formlar.AyarForm.OfisAdi(), fBaslik, koyu, sol, y);
+            string logoYolu = Formlar.AyarForm.LogoYolu();
+            if (logoYolu != "")
+            {
+                using (XImage logo = XImage.FromFile(logoYolu))
+                {
+                    double oran = Math.Min(160.0 / logo.PixelWidth, 40.0 / logo.PixelHeight);
+                    double w = logo.PixelWidth * oran, h = logo.PixelHeight * oran;
+                    g.DrawImage(logo, sag - w, y + 4 - h, w, h);
+                }
+            }
             y += 10;
             g.DrawLine(new XPen(kum, 2), sol, y, sag, y);
             y += 24;

@@ -28,6 +28,14 @@ namespace ArchOffice.Formlar
             btnYenile.Click += (s, e) => Doldur();
             btnCikis.Click += (s, e) => Close();
             alt.Controls.AddRange(new Control[] { btnKullanici, btnYenile, btnCikis });
+            var btnAyar = new Button
+            {
+                Text = "Ayarlar",
+                Size = btnCikis.Size,
+                Location = new Point(btnCikis.Right + (btnCikis.Left - btnYenile.Right), btnCikis.Top)
+            };
+            btnAyar.Click += (s, e) => new AyarForm().ShowDialog();
+            alt.Controls.Add(btnAyar);
 
             var kartlar = new TableLayoutPanel { Dock = DockStyle.Top, Height = 120, ColumnCount = 4, RowCount = 1 };
             for (int i = 0; i < 4; i++) kartlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
