@@ -225,6 +225,7 @@
     <Compile Include="Siniflar\Tema.cs" />
     <Compile Include="Siniflar\Veriler.cs" />
     <Compile Include="Siniflar\VeritabaniKurulum.cs" />
+    <Compile Include="Siniflar\Yedekleme.cs" />
     <EmbeddedResource Include="Formlar\AsamaForm.resx">
       <DependentUpon>AsamaForm.cs</DependentUpon>
     </EmbeddedResource>

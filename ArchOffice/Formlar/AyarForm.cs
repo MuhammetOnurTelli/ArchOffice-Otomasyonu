@@ -76,6 +76,15 @@ namespace ArchOffice.Formlar
             btnKapat.Click += (s, e) => Close();
             Controls.AddRange(new Control[] { lblAd, txtAd, btnLogo, lblLogo, btnKaydet, btnKapat });
 
+            var btnYedek = new Button
+            {
+                Text = "Yedek Al",
+                Size = btnKapat.Size,
+                Location = new Point(btnLogo.Left, btnKapat.Top)
+            };
+            btnYedek.Click += (s, e) => Yedekleme.YedekAl();
+            Controls.Add(btnYedek);
+
             Tema.Uygula(this);
         }
 
