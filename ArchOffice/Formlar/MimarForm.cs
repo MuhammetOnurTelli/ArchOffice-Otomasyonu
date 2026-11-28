@@ -54,8 +54,11 @@ namespace ArchOffice.Formlar
 
             dgvProjeler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             foreach (Control c in new Control[] { btnYenile, btnCikis, btnAsamalar, btnGorevler, btnTeklif, btnTalepler })
-                c.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+                
+            c.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            KartlariEkle();
         }
+
 
         private void MimarForm_Load(object sender, EventArgs e)
         {
@@ -73,6 +76,7 @@ namespace ArchOffice.Formlar
           WHERE p.MimarId = @mimar
           ORDER BY p.Id DESC",
                 new SQLiteParameter("@mimar", CurrentUser.Id));
+            KartlariDoldur();
         }
 
         private void btnYenile_Click(object sender, EventArgs e)
@@ -129,6 +133,52 @@ namespace ArchOffice.Formlar
         private void dgvProjeler_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
+        }
+        private Label lblKAktif, lblKAcik, lblKGeciken, lblKTalep;
+
+        private void KartlariEkle()
+        {
+            int yuk = 84;
+            var tablo = new TableLayoutPanel
+            {
+                ColumnCount = 4,
+                RowCount = 1,
+                Location = dgvProjeler.Location,
+                Size = new Size(dgvProjeler.Width, yuk),
+                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
+            };
+            for (int i = 0; i < 4; i++) tablo.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
+            tablo.Controls.Add(Kart("Aktif projelerim", out lblKAktif), 0, 0);
+            tablo.Controls.Add(Kart("Açık görev", out lblKAcik), 1, 0);
+            tablo.Controls.Add(Kart("Geciken görev", out lblKGeciken), 2, 0);
+            tablo.Controls.Add(Kart("Bekleyen talep", out lblKTalep), 3, 0);
+            Controls.Add(tablo);
+
+            dgvProjeler.Top += yuk + 10;
+            dgvProjeler.Height -= yuk + 10;
+        }
+
+        private Panel Kart(string ad, out Label deger)
+        {
+            var p = new Panel { Dock = DockStyle.Fill, BackColor = Tema.Yuzey, Margin = new Padding(0, 0, 12, 0), Padding = new Padding(10) };
+            deger = new Label { Dock = DockStyle.Top, Height = 40, Text = "0", ForeColor = Tema.Altin, Font = new Font("Segoe UI", 18F, FontStyle.Bold) };
+            var etiket = new Label { Dock = DockStyle.Top, Height = 22, Text = ad, ForeColor = Tema.Soluk };
+            p.Controls.Add(etiket);
+            p.Controls.Add(deger);
+            return p;
+        }
+
+        private static string Say(string sql)
+        {
+            return Convert.ToInt32(Veriler.Getir(sql, new SQLiteParameter("@m", CurrentUser.Id)).Rows[0][0]).ToString();
+        }
+
+        private void KartlariDoldur()
+        {
+            lblKAktif.Text = Say("SELECT COUNT(*) FROM Projeler WHERE MimarId = @m AND Durum = 'Onaylandı'");
+            lblKAcik.Text = Say("SELECT COUNT(*) FROM Gorevler g JOIN Projeler p ON p.Id = g.ProjeId WHERE p.MimarId = @m AND g.Durum <> 'Tamamlandı'");
+            lblKGeciken.Text = Say("SELECT COUNT(*) FROM Gorevler g JOIN Projeler p ON p.Id = g.ProjeId WHERE p.MimarId = @m AND g.Durum <> 'Tamamlandı' AND g.SonTarih < date('now','localtime')");
+            lblKTalep.Text = Say("SELECT COUNT(*) FROM Talepler t JOIN Projeler p ON p.Id = t.ProjeId WHERE p.MimarId = @m AND t.Durum = 'Beklemede'");
         }
     }
 }
