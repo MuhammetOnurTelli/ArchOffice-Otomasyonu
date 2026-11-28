@@ -9,7 +9,9 @@ ArchOffice, bir mimarlık ofisinde proje, görev, teklif ve ödeme süreçlerini
 - Kullanıcı yönetimi (aktif / pasif yapma)
 - Proje onaylama, reddetme ve mimar atama
 - Ödeme kaydı, ödeme vadeleri ve vade hatırlatması
-- Revizyon talepleri ve genel raporlar
+- Revizyon talepleri ve grafikli genel raporlar
+- Ofis ayarları: ofis adı ve logo (PDF tekliflerde kullanılır)
+- Veritabanı ve dosyaların yedeğini alma
 
 ### Mimar
 - Kendisine atanan projeleri görme
@@ -22,6 +24,11 @@ ArchOffice, bir mimarlık ofisinde proje, görev, teklif ve ödeme süreçlerini
 - Üye olma ve proje talebi oluşturma
 - Proje aşamalarını ve ödemeleri takip etme
 - Revizyon talebi gönderme
+
+### Genel
+- Giriş ekranından şifre değiştirme
+- Proje listelerinde tüm sütunlarda arama
+- Koyu temalı arayüz
 
 ## Kullanılan Teknolojiler
 - C# Windows Forms, .NET Framework 4.8
@@ -46,7 +53,7 @@ ArchOffice, bir mimarlık ofisinde proje, görev, teklif ve ödeme süreçlerini
 | Mimar | mimar1 | mimar123 |
 | Mimar | selim | selim123 |
 
-Müşteri hesabı giriş ekranındaki üye olma bölümünden oluşturulur.
+Müşteri hesabı giriş ekranındaki üye olma bölümünden oluşturulur. Şifreler giriş ekranındaki şifre değiştirme butonuyla değiştirilebilir.
 
 ## Proje Yapısı
 - `ArchOffice/Formlar` : Uygulama ekranları
