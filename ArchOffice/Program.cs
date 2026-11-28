@@ -21,6 +21,7 @@ namespace ArchOffice
             Veriler.EksikMusterileriEkle();
             Veriler.VarsayilanMimarEkle();
             Veriler.VarsayilanMalzemeleriEkle();
+            DemoVeri.Ekle();
             Application.Run(new Formlar.GirisForm());
         }
     }
