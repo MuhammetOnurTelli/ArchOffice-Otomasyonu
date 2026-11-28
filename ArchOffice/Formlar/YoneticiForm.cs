@@ -19,6 +19,7 @@ namespace ArchOffice.Formlar
             btnRapolar.Text = "Raporlar";
             Tema.Uygula(this);
             Duzenle();
+            Arama.Ekle(dgvKullanicilar);
         }
         private void Duzenle()
         {
