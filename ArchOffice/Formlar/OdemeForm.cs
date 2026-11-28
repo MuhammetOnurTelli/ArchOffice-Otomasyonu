@@ -29,6 +29,7 @@ namespace ArchOffice.Formlar
                 OdemeleriYukle();
             };
             Controls.Add(btnVadeler);
+            CsvAktar.ButonEkle(dgvOdemeler, new Point(btnVadeler.Left - 130 - 10, btnVadeler.Top), "Odemeler");
             Tema.Uygula(this);
         }
         private int _projeId;

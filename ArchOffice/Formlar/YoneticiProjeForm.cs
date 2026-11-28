@@ -18,9 +18,11 @@ namespace ArchOffice.Formlar
             InitializeComponent();
             Tema.Uygula(this);
             Arama.Ekle(dgvProjeler);
+            
 
             lblBaslik.Font = Tema.Baslik;
             lblBaslik.ForeColor = Tema.Altin;
+            CsvAktar.ButonEkle(dgvProjeler, new Point(lblBaslik.Right + 20, lblBaslik.Top + (lblBaslik.Height - 28) / 2), "Projeler");
 
             dgvProjeler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             foreach (Control c in new Control[] { btnOnayla, btnReddet, btnYenile, cmbMimar, btnMimarAta, btnOdemeler })
