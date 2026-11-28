@@ -1,0 +1,95 @@
+using System;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Windows.Forms;
+
+namespace ArchOffice.Formlar
+{
+    public class DosyaForm : Form
+    {
+        private readonly int projeId;
+        private readonly DataGridView dgv;
+
+        public DosyaForm(int projeId)
+        {
+            this.projeId = projeId;
+
+            Text = "ArchOffice - Proje Dosyaları";
+            ClientSize = new Size(800, 450);
+            MinimumSize = new Size(600, 350);
+            StartPosition = FormStartPosition.CenterParent;
+            Padding = new Padding(16);
+
+            dgv = new DataGridView { Dock = DockStyle.Fill, ReadOnly = true, MultiSelect = false };
+            dgv.CellDoubleClick += (s, e) => { if (e.RowIndex >= 0) Ac(); };
+
+            var alt = new Panel { Dock = DockStyle.Bottom, Height = 56 };
+            var btnEkle = new Button { Text = "Dosya Ekle", Size = new Size(150, 40), Location = new Point(0, 12) };
+            var btnAc = new Button { Text = "Aç", Size = new Size(150, 40), Location = new Point(162, 12) };
+            var btnKapat = new Button { Text = "Kapat", Size = new Size(150, 40), Location = new Point(324, 12) };
+            btnEkle.Click += (s, e) => Ekle();
+            btnAc.Click += (s, e) => Ac();
+            btnKapat.Click += (s, e) => Close();
+            alt.Controls.AddRange(new Control[] { btnEkle, btnAc, btnKapat });
+
+            Controls.Add(dgv);
+            Controls.Add(alt);
+
+            Tema.Uygula(this);
+            Load += (s, e) => Doldur();
+        }
+
+        private void Doldur()
+        {
+            dgv.DataSource = DosyaDeposu.Listele(projeId);
+            dgv.Columns["Id"].Visible = false;
+            dgv.Columns["KayitYolu"].Visible = false;
+        }
+
+        private void Ekle()
+        {
+            using (var sec = new OpenFileDialog())
+            {
+                sec.Filter = "Proje dosyaları|*.dwg;*.dxf;*.pdf;*.jpg;*.jpeg;*.png|Tüm dosyalar|*.*";
+                if (sec.ShowDialog() != DialogResult.OK) return;
+
+                try
+                {
+                    int surum = DosyaDeposu.Ekle(projeId, sec.FileName);
+                    Doldur();
+                    MessageBox.Show("Dosya eklendi (sürüm " + surum + ").");
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Dosya eklenemedi: " + ex.Message);
+                }
+            }
+        }
+
+        private void Ac()
+        {
+            if (dgv.CurrentRow == null)
+            {
+                MessageBox.Show("Önce bir dosya seçin.");
+                return;
+            }
+
+            string yol = DosyaDeposu.TamYol(dgv.CurrentRow.Cells["KayitYolu"].Value.ToString());
+            if (!File.Exists(yol))
+            {
+                MessageBox.Show("Dosya bulunamadı: " + yol);
+                return;
+            }
+
+            try
+            {
+                Process.Start(yol);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Dosya açılamadı: " + ex.Message);
+            }
+        }
+    }
+}

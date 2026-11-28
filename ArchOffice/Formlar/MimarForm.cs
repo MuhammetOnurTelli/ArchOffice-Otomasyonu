@@ -16,6 +16,19 @@ namespace ArchOffice.Formlar
         public MimarForm()
         {
             InitializeComponent();
+            var btnDosyalar = new Button
+            {
+                Text = "Dosyalar",
+                Size = btnTalepler.Size,
+                Location = new Point(btnTalepler.Right + (btnTalepler.Left - btnTeklif.Right), btnTalepler.Top),
+                Anchor = AnchorStyles.Bottom | AnchorStyles.Left
+            };
+            btnDosyalar.Click += (s, e) =>
+            {
+                if (dgvProjeler.CurrentRow == null) { MessageBox.Show("Önce bir proje seçin."); return; }
+                new DosyaForm(Convert.ToInt32(dgvProjeler.CurrentRow.Cells["Id"].Value)).ShowDialog();
+            };
+            Controls.Add(btnDosyalar);
             Tema.Uygula(this);
 
             lblHosgeldin.Font = Tema.Baslik;
