@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data.SQLite;
@@ -16,6 +17,7 @@ namespace ArchOffice.Formlar
         public TeklifForm()
         {
             InitializeComponent();
+            PdfButonuEkle();
             Tema.Uygula(this);
         }
         private int _projeId;
@@ -128,6 +130,7 @@ namespace ArchOffice.Formlar
         }
 
         private void btnKalemSil_Click(object sender, EventArgs e)
+
         {
             if (dgvKalemler.CurrentRow == null)
             {
@@ -142,6 +145,32 @@ namespace ArchOffice.Formlar
                 new SQLiteParameter("@id", kalemId));
 
             KalemleriYukle();
+        }
+        private void PdfButonuEkle()
+        {
+            var btn = new Button { Text = "PDF Oluştur", Size = new Size(150, 30), Location = new Point(622, 332) };
+            btn.Click += (s, e) =>
+            {
+                if (_teklifId == 0)
+                {
+                    MessageBox.Show("Teklif bulunamadı.");
+                    return;
+                }
+                using (var dlg = new SaveFileDialog { Filter = "PDF dosyası|*.pdf", FileName = "Teklif_" + _teklifId + ".pdf" })
+                {
+                    if (dlg.ShowDialog() != DialogResult.OK) return;
+                    try
+                    {
+                        TeklifPdf.Olustur(_teklifId, dlg.FileName);
+                        System.Diagnostics.Process.Start(dlg.FileName);
+                    }
+                    catch (Exception ex)
+                    {
+                        MessageBox.Show("PDF oluşturulamadı: " + ex.Message);
+                    }
+                }
+            };
+            Controls.Add(btn);
         }
     }
 }
