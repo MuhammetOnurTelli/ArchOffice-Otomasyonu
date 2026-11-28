@@ -27,11 +27,13 @@ namespace ArchOffice.Formlar
             var alt = new Panel { Dock = DockStyle.Bottom, Height = 56 };
             var btnEkle = new Button { Text = "Dosya Ekle", Size = new Size(150, 40), Location = new Point(0, 12) };
             var btnAc = new Button { Text = "Aç", Size = new Size(150, 40), Location = new Point(162, 12) };
-            var btnKapat = new Button { Text = "Kapat", Size = new Size(150, 40), Location = new Point(324, 12) };
+            var btnSil = new Button { Text = "Sil", Size = new Size(150, 40), Location = new Point(324, 12) };
+            var btnKapat = new Button { Text = "Kapat", Size = new Size(150, 40), Location = new Point(486, 12) };
             btnEkle.Click += (s, e) => Ekle();
             btnAc.Click += (s, e) => Ac();
+            btnSil.Click += (s, e) => Sil();
             btnKapat.Click += (s, e) => Close();
-            alt.Controls.AddRange(new Control[] { btnEkle, btnAc, btnKapat });
+            alt.Controls.AddRange(new Control[] { btnEkle, btnAc, btnSil, btnKapat });
 
             Controls.Add(dgv);
             Controls.Add(alt);
@@ -64,6 +66,29 @@ namespace ArchOffice.Formlar
                 {
                     Bildirim.Goster("Dosya eklenemedi: " + ex.Message);
                 }
+            }
+        }
+        private void Sil()
+        {
+            if (dgv.CurrentRow == null)
+            {
+                Bildirim.Goster("Önce bir dosya seçin.");
+                return;
+            }
+
+            string ad = dgv.CurrentRow.Cells["DosyaAdi"].Value + " (sürüm " + dgv.CurrentRow.Cells["Surum"].Value + ")";
+            if (!Bildirim.Onayla(ad + " silinecek. Bu işlem geri alınamaz. Emin misiniz?")) return;
+
+            try
+            {
+                DosyaDeposu.Sil(Convert.ToInt32(dgv.CurrentRow.Cells["Id"].Value),
+                    dgv.CurrentRow.Cells["KayitYolu"].Value.ToString());
+                Doldur();
+                Bildirim.Goster("Dosya silindi.");
+            }
+            catch (Exception ex)
+            {
+                Bildirim.Goster("Dosya silinemedi (başka programda açık olabilir): " + ex.Message);
             }
         }
 

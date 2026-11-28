@@ -64,6 +64,13 @@ namespace ArchOffice
                   ORDER BY d.DosyaAdi, d.Surum DESC",
                 new SQLiteParameter("@p", projeId));
         }
+        // Dosyayı diskten ve kayıttan siler. Dosya diskte yoksa sadece kaydı siler.
+        public static void Sil(int id, string goreliYol)
+        {
+            string tamYol = TamYol(goreliYol);
+            if (File.Exists(tamYol)) File.Delete(tamYol);
+            Veriler.Calistir("DELETE FROM ProjeDosyalari WHERE Id = @i", new SQLiteParameter("@i", id));
+        }
 
         public static string TamYol(string goreliYol)
         {
