@@ -31,7 +31,7 @@ namespace ArchOffice.Formlar
         {
             if (cmbProje.SelectedValue == null || txtBaslik.Text.Trim() == "")
             {
-                MessageBox.Show("Proje seçin ve başlık yazın.");
+                Bildirim.Goster("Proje seçin ve başlık yazın.");
                 return;
             }
             Veriler.Calistir(
@@ -41,7 +41,7 @@ namespace ArchOffice.Formlar
                 new System.Data.SQLite.SQLiteParameter("@b", txtBaslik.Text.Trim()),
                 new System.Data.SQLite.SQLiteParameter("@a", txtAciklama.Text.Trim()),
                 new System.Data.SQLite.SQLiteParameter("@t", DateTime.Now.ToString("yyyy-MM-dd")));
-            MessageBox.Show("Talebiniz gönderildi.");
+            Bildirim.Goster("Talebiniz gönderildi.");
             txtBaslik.Clear();
             txtAciklama.Clear();
         }

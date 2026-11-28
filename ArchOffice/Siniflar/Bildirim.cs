@@ -6,7 +6,7 @@ namespace ArchOffice
     // Temaya uygun bilgi penceresi.
     public static class Bildirim
     {
-        public static void Goster(string mesaj, string baslik)
+        public static void Goster(string mesaj, string baslik = "ArchOffice")
         {
             using (var f = new Form())
             {

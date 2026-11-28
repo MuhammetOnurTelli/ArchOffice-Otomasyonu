@@ -46,7 +46,7 @@ namespace ArchOffice.Formlar
             string ad = txtAsamaAdi.Text.Trim();
             if (ad == "")
             {
-                MessageBox.Show("Aşama adı boş olamaz.");
+                Bildirim.Goster("Aşama adı boş olamaz.");
                 return;
             }
 
@@ -75,7 +75,7 @@ namespace ArchOffice.Formlar
         {
             if (dgvAsamalar.CurrentRow == null)
             {
-                MessageBox.Show("Önce bir aşama seçin.");
+                Bildirim.Goster("Önce bir aşama seçin.");
                 return;
             }
 

@@ -50,14 +50,14 @@ namespace ArchOffice.Formlar
         {
             if (dgvKullanicilar.CurrentRow == null)
             {
-                MessageBox.Show("Önce tablodan bir kullanıcı seçin.");
+                Bildirim.Goster("Önce tablodan bir kullanıcı seçin.");
                 return;
             }
 
             var satir = dgvKullanicilar.CurrentRow;
             if (satir.Cells["Rol"].Value.ToString() == "Yönetici")
             {
-                MessageBox.Show("Yönetici hesabı pasif yapılamaz.");
+                Bildirim.Goster("Yönetici hesabı pasif yapılamaz.");
                 return;
             }
 

@@ -58,11 +58,11 @@ namespace ArchOffice.Formlar
                 {
                     int surum = DosyaDeposu.Ekle(projeId, sec.FileName);
                     Doldur();
-                    MessageBox.Show("Dosya eklendi (sürüm " + surum + ").");
+                    Bildirim.Goster("Dosya eklendi (sürüm " + surum + ").");
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show("Dosya eklenemedi: " + ex.Message);
+                    Bildirim.Goster("Dosya eklenemedi: " + ex.Message);
                 }
             }
         }
@@ -71,14 +71,14 @@ namespace ArchOffice.Formlar
         {
             if (dgv.CurrentRow == null)
             {
-                MessageBox.Show("Önce bir dosya seçin.");
+                Bildirim.Goster("Önce bir dosya seçin.");
                 return;
             }
 
             string yol = DosyaDeposu.TamYol(dgv.CurrentRow.Cells["KayitYolu"].Value.ToString());
             if (!File.Exists(yol))
             {
-                MessageBox.Show("Dosya bulunamadı: " + yol);
+                Bildirim.Goster("Dosya bulunamadı: " + yol);
                 return;
             }
 
@@ -88,7 +88,7 @@ namespace ArchOffice.Formlar
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Dosya açılamadı: " + ex.Message);
+                Bildirim.Goster("Dosya açılamadı: " + ex.Message);
             }
         }
     }

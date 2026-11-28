@@ -50,6 +50,23 @@ namespace ArchOffice.Formlar
                 l.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
             }
             Load += (s, e) => Doldur();
+            Shown += (s, e) =>
+            {
+                VadeForm.TabloHazirla();
+                var dt = Veriler.Getir(
+                    @"SELECT p.Ad, v.Tutar, v.VadeTarihi, v.VadeTarihi < date('now','localtime') AS Gecikti
+          FROM OdemeVadeleri v JOIN Projeler p ON p.Id = v.ProjeId
+          WHERE v.Odendi = 0 AND v.VadeTarihi <= date('now','localtime','+7 day')
+          ORDER BY v.VadeTarihi");
+                if (dt.Rows.Count == 0) return;
+
+                string mesaj = "";
+                foreach (DataRow r in dt.Rows)
+                    mesaj += (Convert.ToInt32(r["Gecikti"]) == 1 ? "GECİKTİ: " : "Yaklaşıyor: ")
+                           + r["Ad"] + " - " + Convert.ToDouble(r["Tutar"]).ToString("N0")
+                           + " TL (" + r["VadeTarihi"] + ")\n";
+                Bildirim.Goster(mesaj, "Ödeme Hatırlatması");
+            };
         }
 
         private Panel Kart(string ad, out Label deger)

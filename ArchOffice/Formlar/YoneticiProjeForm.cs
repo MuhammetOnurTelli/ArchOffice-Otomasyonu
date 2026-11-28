@@ -41,7 +41,7 @@ namespace ArchOffice.Formlar
         {
             if (dgvProjeler.CurrentRow == null)
             {
-                MessageBox.Show("Önce bir proje seçin.");
+                Bildirim.Goster("Önce bir proje seçin.");
                 return;
             }
 
@@ -96,7 +96,7 @@ namespace ArchOffice.Formlar
         {
             if (dgvProjeler.CurrentRow == null || cmbMimar.SelectedValue == null)
             {
-                MessageBox.Show("Önce bir proje ve bir mimar seçin.");
+                Bildirim.Goster("Önce bir proje ve bir mimar seçin.");
                 return;
             }
 
@@ -108,7 +108,7 @@ namespace ArchOffice.Formlar
                 new SQLiteParameter("@mimar", mimarId),
                 new SQLiteParameter("@id", projeId));
 
-            MessageBox.Show("Mimar atandı.");
+            Bildirim.Goster("Mimar atandı.");
             ProjeleriYukle();
         }
 
@@ -116,7 +116,7 @@ namespace ArchOffice.Formlar
         {
             if (dgvProjeler.CurrentRow == null)
             {
-                MessageBox.Show("Önce bir proje seçin.");
+                Bildirim.Goster("Önce bir proje seçin.");
                 return;
             }
 

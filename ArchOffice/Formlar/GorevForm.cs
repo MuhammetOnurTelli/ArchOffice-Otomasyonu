@@ -50,7 +50,7 @@ namespace ArchOffice.Formlar
             string baslik = txtGorevBaslik.Text.Trim();
             if (baslik == "")
             {
-                MessageBox.Show("Görev adı boş olamaz.");
+                Bildirim.Goster("Görev adı boş olamaz.");
                 return;
             }
 
@@ -69,7 +69,7 @@ namespace ArchOffice.Formlar
         {
             if (dgvGorevler.CurrentRow == null)
             {
-                MessageBox.Show("Önce bir görev seçin.");
+                Bildirim.Goster("Önce bir görev seçin.");
                 return;
             }
 

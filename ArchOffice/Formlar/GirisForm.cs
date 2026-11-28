@@ -123,7 +123,7 @@ namespace ArchOffice.Formlar
                 }
                 else
                 {
-                    MessageBox.Show("Hoş geldiniz, " + CurrentUser.AdSoyad + " (" + rol + ")");
+                    Bildirim.Goster("Hoş geldiniz, " + CurrentUser.AdSoyad + " (" + rol + ")");
                 }
             }
             

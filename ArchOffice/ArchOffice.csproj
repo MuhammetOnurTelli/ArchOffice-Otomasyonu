@@ -197,6 +197,9 @@
     <Compile Include="Formlar\UyeOlForm.Designer.cs">
       <DependentUpon>UyeOlForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formlar\VadeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Formlar\YoneticiForm.cs">
       <SubType>Form</SubType>
     </Compile>

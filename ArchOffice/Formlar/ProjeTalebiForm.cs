@@ -106,7 +106,7 @@ namespace ArchOffice.Formlar
                 new SQLiteParameter("@a", txtAciklama.Text.Trim()),
                 new SQLiteParameter("@t", bugun));
 
-            MessageBox.Show("Talebiniz alındı. Yönetici onayından sonra projeniz başlayacak.");
+            Bildirim.Goster("Talebiniz alındı. Yönetici onayından sonra projeniz başlayacak.");
             Close();
         }
     }

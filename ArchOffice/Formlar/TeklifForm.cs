@@ -99,14 +99,14 @@ namespace ArchOffice.Formlar
         {
             if (cmbMalzeme.SelectedValue == null)
             {
-                MessageBox.Show("Önce bir malzeme seçin.");
+                Bildirim.Goster("Önce bir malzeme seçin.");
                 return;
             }
 
             double miktar;
             if (!double.TryParse(txtMiktar.Text.Trim(), out miktar) || miktar <= 0)
             {
-                MessageBox.Show("Geçerli bir miktar girin (örnek: 25 veya 2,5).");
+                Bildirim.Goster("Geçerli bir miktar girin (örnek: 25 veya 2,5).");
                 return;
             }
 
@@ -134,7 +134,7 @@ namespace ArchOffice.Formlar
         {
             if (dgvKalemler.CurrentRow == null)
             {
-                MessageBox.Show("Önce bir kalem seçin.");
+                Bildirim.Goster("Önce bir kalem seçin.");
                 return;
             }
 
@@ -153,7 +153,7 @@ namespace ArchOffice.Formlar
             {
                 if (_teklifId == 0)
                 {
-                    MessageBox.Show("Teklif bulunamadı.");
+                    Bildirim.Goster("Teklif bulunamadı.");
                     return;
                 }
                 using (var dlg = new SaveFileDialog { Filter = "PDF dosyası|*.pdf", FileName = "Teklif_" + _teklifId + ".pdf" })
@@ -166,7 +166,7 @@ namespace ArchOffice.Formlar
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show("PDF oluşturulamadı: " + ex.Message);
+                        Bildirim.Goster("PDF oluşturulamadı: " + ex.Message);
                     }
                 }
             };

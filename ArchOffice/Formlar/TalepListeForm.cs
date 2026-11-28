@@ -34,7 +34,7 @@ namespace ArchOffice.Formlar
         {
             if (dgvTalepler.CurrentRow == null)
             {
-                MessageBox.Show("Bir talep seçin.");
+                Bildirim.Goster("Bir talep seçin.");
                 return;
             }
             int id = Convert.ToInt32(dgvTalepler.CurrentRow.Cells["Id"].Value);

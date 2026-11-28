@@ -16,6 +16,19 @@ namespace ArchOffice.Formlar
         public OdemeForm()
         {
             InitializeComponent();
+            var btnVadeler = new Button
+            {
+                Text = "Vadeler",
+                Size = btnEkle.Size,
+                Location = new Point(dgvOdemeler.Right - btnEkle.Width,
+        dgvOdemeler.Bottom + (lblTutar.Top - dgvOdemeler.Bottom - btnEkle.Height) / 2)
+            };
+            btnVadeler.Click += (s, e) =>
+            {
+                new VadeForm(_projeId).ShowDialog();
+                OdemeleriYukle();
+            };
+            Controls.Add(btnVadeler);
             Tema.Uygula(this);
         }
         private int _projeId;
@@ -79,7 +92,7 @@ namespace ArchOffice.Formlar
             double tutar;
             if (!double.TryParse(txtTutar.Text.Trim(), out tutar) || tutar <= 0)
             {
-                MessageBox.Show("Geçerli bir tutar girin (örnek: 50000).");
+                Bildirim.Goster("Geçerli bir tutar girin (örnek: 50000).");
                 return;
             }
 

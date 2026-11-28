@@ -25,7 +25,7 @@ namespace ArchOffice.Formlar
             };
             btnDosyalar.Click += (s, e) =>
             {
-                if (dgvProjeler.CurrentRow == null) { MessageBox.Show("Önce bir proje seçin."); return; }
+                if (dgvProjeler.CurrentRow == null) { Bildirim.Goster("Önce bir proje seçin."); return; }
                 new DosyaForm(Convert.ToInt32(dgvProjeler.CurrentRow.Cells["Id"].Value)).ShowDialog();
             };
             Controls.Add(btnDosyalar);
@@ -88,7 +88,7 @@ namespace ArchOffice.Formlar
         {
             if (dgvProjeler.CurrentRow == null)
             {
-                MessageBox.Show("Önce bir proje seçin.");
+                Bildirim.Goster("Önce bir proje seçin.");
                 return;
             }
 
@@ -100,7 +100,7 @@ namespace ArchOffice.Formlar
         {
             if (dgvProjeler.CurrentRow == null)
             {
-                MessageBox.Show("Önce bir proje seçin.");
+                Bildirim.Goster("Önce bir proje seçin.");
                 return;
             }
 
@@ -112,7 +112,7 @@ namespace ArchOffice.Formlar
         {
             if (dgvProjeler.CurrentRow == null)
             {
-                MessageBox.Show("Önce bir proje seçin.");
+                Bildirim.Goster("Önce bir proje seçin.");
                 return;
             }
 

@@ -91,7 +91,7 @@ namespace ArchOffice.Formlar
             Veriler.Calistir("INSERT INTO Musteriler (KullaniciId) VALUES (@id)",
                 new SQLiteParameter("@id", Convert.ToInt32(yeni.Rows[0]["Id"])));
 
-            MessageBox.Show("Kayıt başarılı. Şimdi giriş yapabilirsiniz.");
+            Bildirim.Goster("Kayıt başarılı. Şimdi giriş yapabilirsiniz.");
             Close();
         }
 
