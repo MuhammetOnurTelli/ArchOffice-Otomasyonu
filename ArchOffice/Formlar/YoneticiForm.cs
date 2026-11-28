@@ -16,8 +16,31 @@ namespace ArchOffice.Formlar
         public YoneticiForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
+            Duzenle();
         }
+        private void Duzenle()
+        {
+            ClientSize = new Size(1000, 600);
+            MinimumSize = new Size(800, 500);
 
+            lblBaslik.Location = new Point(16, 14);
+
+            dgvKullanicilar.Location = new Point(16, 50);
+            dgvKullanicilar.Size = new Size(ClientSize.Width - 32, ClientSize.Height - 50 - 80);
+            dgvKullanicilar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+
+            Button[] butonlar = { btnYenile, btnAktifPasif, btnRapolar, btnTalepler, btnProjeler };
+            int x = 16;
+            int y = ClientSize.Height - 60;
+            foreach (Button b in butonlar)
+            {
+                b.Size = new Size(170, 40);
+                b.Location = new Point(x, y);
+                b.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+                x += 170 + 12;
+            }
+        }
         private void YoneticiForm_Load(object sender, EventArgs e)
         {
             dgvKullanicilar.DataSource = Veriler.Getir("SELECT Id, KullaniciAdi, AdSoyad, Rol, Telefon, Email, Aktif FROM Kullanicilar");

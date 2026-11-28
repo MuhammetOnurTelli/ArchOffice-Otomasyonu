@@ -31,6 +31,12 @@ namespace ArchOffice
         private static extern int SetWindowTheme(IntPtr hwnd, string app, string idList);
         [DllImport("user32.dll")]
         private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr w, IntPtr l);
+        [DllImport("user32.dll")]
+        private static extern IntPtr GetParent(IntPtr hWnd);
+        [DllImport("user32.dll")]
+        private static extern int GetWindowLong(IntPtr hWnd, int index);
+        [DllImport("user32.dll")]
+        private static extern int SetWindowLong(IntPtr hWnd, int index, int value);
 
 
         private static void BaslikKoyulastir(Form form)
@@ -72,6 +78,18 @@ namespace ArchOffice
                     cb.BackColor = Yuzey;
                     cb.ForeColor = Yazi;
                     cb.FlatStyle = FlatStyle.Flat;
+                    cb.DrawMode = DrawMode.OwnerDrawFixed;
+                    cb.ItemHeight = 20;
+                    cb.DrawItem += (s, e) =>
+                    {
+                        if (e.Index < 0) return;
+                        bool secili = (e.State & DrawItemState.Selected) != 0;
+                        using (var f = new SolidBrush(secili ? Altin : Yuzey))
+                            e.Graphics.FillRectangle(f, e.Bounds);
+                        TextRenderer.DrawText(e.Graphics, cb.GetItemText(cb.Items[e.Index]), cb.Font,
+                            e.Bounds, secili ? Zemin : Yazi, TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
+                    };
+                    new KutuBoya(cb);
                 }
                 else if (c is DataGridView g)
                 {
@@ -105,10 +123,21 @@ namespace ArchOffice
                     dt.CalendarForeColor = Yazi;
                     dt.CalendarTitleBackColor = Altin;
                     dt.CalendarTitleForeColor = Zemin;
+                    new TarihBoya(dt);
                     dt.DropDown += (s, e) =>
                     {
                         IntPtr takvim = SendMessage(dt.Handle, 0x1008, IntPtr.Zero, IntPtr.Zero);
-                        if (takvim != IntPtr.Zero) SetWindowTheme(takvim, "", "");
+
+                        if (takvim != IntPtr.Zero)
+                        {
+                            SetWindowTheme(takvim, "", "");
+                            IntPtr kap = GetParent(takvim);
+                            if (kap != IntPtr.Zero)
+                            {
+                                SetWindowLong(kap, -16, GetWindowLong(kap, -16) & ~0x00800000); // WS_BORDER kaldır
+                                SetWindowLong(kap, -20, GetWindowLong(kap, -20) & ~0x00020000 & ~0x00000200); // kenar stilleri kaldır
+                            }
+                        }
                     };
                 }
                 else if (c is GroupBox || c is CheckBox || c is RadioButton)
@@ -116,6 +145,40 @@ namespace ArchOffice
                     c.ForeColor = Yazi;
                 }
                 Boya(c);
+            }
+
+        }
+        private class KutuBoya : NativeWindow
+        {
+            private readonly ComboBox k;
+
+            public KutuBoya(ComboBox k)
+            {
+                this.k = k;
+                if (k.IsHandleCreated) AssignHandle(k.Handle);
+                k.HandleCreated += (s, e) => AssignHandle(k.Handle);
+                k.HandleDestroyed += (s, e) => ReleaseHandle();
+            }
+
+            protected override void WndProc(ref Message m)
+            {
+                base.WndProc(ref m);
+                if (m.Msg != 0x000F && m.Msg != 0x0085) return; // WM_PAINT, WM_NCPAINT
+
+                using (Graphics g = Graphics.FromHwnd(k.Handle))
+                {
+                    Rectangle r = k.ClientRectangle;
+                    using (var f = new SolidBrush(Yuzey)) g.FillRectangle(f, r);
+                    using (var p = new Pen(Altin)) g.DrawRectangle(p, 0, 0, r.Width - 1, r.Height - 1);
+                    TextRenderer.DrawText(g, k.Text, k.Font,
+                        new Rectangle(4, 0, r.Width - 24, r.Height), Yazi,
+                        TextFormatFlags.VerticalCenter | TextFormatFlags.Left);
+                    using (var ok = new Pen(Altin, 2))
+                    {
+                        int x = r.Width - 12, y = r.Height / 2;
+                        g.DrawLines(ok, new[] { new Point(x - 4, y - 2), new Point(x, y + 2), new Point(x + 4, y - 2) });
+                    }
+                }
             }
         }
         private class TarihBoya : NativeWindow
@@ -132,6 +195,7 @@ namespace ArchOffice
 
             protected override void WndProc(ref Message m)
             {
+                if (m.Msg == 0x0201 || m.Msg == 0x0203) { Ac(); return; }
                 base.WndProc(ref m);
                 if (m.Msg != 0x000F) return; // WM_PAINT
 
@@ -148,6 +212,60 @@ namespace ArchOffice
                         int x = r.Width - 12, y = r.Height / 2;
                         g.DrawLines(ok, new[] { new Point(x - 4, y - 2), new Point(x, y + 2), new Point(x + 4, y - 2) });
                     }
+                }
+            }
+            private ToolStripDropDown acilir;
+
+            private void Ac()
+            {
+                var mc = new MonthCalendar
+                {
+                    MaxSelectionCount = 1,
+                    BackColor = Yuzey,
+                    ForeColor = Yazi,
+                    TitleBackColor = Altin,
+                    TitleForeColor = Zemin,
+                    TrailingForeColor = Soluk,
+                    ShowToday = false,
+                    ShowTodayCircle = false
+                };
+                mc.HandleCreated += (s, e) => SetWindowTheme(mc.Handle, "", "");
+                mc.SetDate(d.Value);
+
+                Size tek = mc.SingleMonthSize;
+                var f = new Form
+                {
+                    FormBorderStyle = FormBorderStyle.None,
+                    StartPosition = FormStartPosition.Manual,
+                    ShowInTaskbar = false,
+                    BackColor = Altin,
+                    Padding = new Padding(1),
+                    Size = new Size(tek.Width - 4, tek.Height - 10),
+                    Location = d.PointToScreen(new Point(0, d.Height))
+                };
+                var ic = new Panel { Dock = DockStyle.Fill, BackColor = Yuzey };
+                mc.Location = new Point(-2, -6);
+                ic.Controls.Add(mc);
+                f.Controls.Add(ic);
+
+                mc.DateSelected += (s, e) => { d.Value = mc.SelectionStart; f.Close(); };
+                f.Deactivate += (s, e) => f.Close();
+                var ust = new Panel { Height = 3, Dock = DockStyle.Top, BackColor = Altin };
+                f.Controls.Add(ust);
+                ust.BringToFront();
+                f.Show(d.FindForm());
+            }
+
+            private class KoyuCizgi : ToolStripProfessionalRenderer
+            {
+                protected override void OnRenderToolStripBackground(ToolStripRenderEventArgs e)
+                {
+                    e.Graphics.Clear(Yuzey);
+                }
+                protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
+                {
+                    using (var k = new Pen(Altin))
+                        e.Graphics.DrawRectangle(k, 0, 0, e.AffectedBounds.Width - 1, e.AffectedBounds.Height - 1);
                 }
             }
         }

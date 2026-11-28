@@ -15,6 +15,7 @@ namespace ArchOffice.Formlar
         public TalepListeForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
         }
 
         private void TalepListeForm_Load(object sender, EventArgs e)

@@ -16,6 +16,7 @@ namespace ArchOffice.Formlar
         public OdemeForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
         }
         private int _projeId;
 

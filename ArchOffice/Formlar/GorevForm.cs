@@ -17,6 +17,7 @@ namespace ArchOffice.Formlar
         {
             InitializeComponent();
             GorevleriYukle();
+            Tema.Uygula(this);
         }
         private int _projeId;
 

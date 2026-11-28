@@ -16,6 +16,7 @@ namespace ArchOffice.Formlar
         public TeklifForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
         }
         private int _projeId;
         private int _teklifId;

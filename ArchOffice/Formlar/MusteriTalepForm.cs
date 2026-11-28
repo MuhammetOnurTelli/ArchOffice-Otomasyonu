@@ -15,6 +15,7 @@ namespace ArchOffice.Formlar
         public MusteriTalepForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
         }
 
         private void MusteriTalepForm_Load(object sender, EventArgs e)
