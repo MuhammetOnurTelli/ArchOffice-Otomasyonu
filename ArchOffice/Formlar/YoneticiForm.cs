@@ -16,6 +16,7 @@ namespace ArchOffice.Formlar
         public YoneticiForm()
         {
             InitializeComponent();
+            btnRapolar.Text = "Raporlar";
             Tema.Uygula(this);
             Duzenle();
         }

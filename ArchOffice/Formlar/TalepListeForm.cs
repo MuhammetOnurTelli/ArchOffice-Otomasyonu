@@ -15,6 +15,7 @@ namespace ArchOffice.Formlar
         public TalepListeForm()
         {
             InitializeComponent();
+            btnTamamla.Text = "Tamamlandı İşaretle";
             Tema.Uygula(this);
         }
 
