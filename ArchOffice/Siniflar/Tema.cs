@@ -256,18 +256,7 @@ namespace ArchOffice
                 f.Show(d.FindForm());
             }
 
-            private class KoyuCizgi : ToolStripProfessionalRenderer
-            {
-                protected override void OnRenderToolStripBackground(ToolStripRenderEventArgs e)
-                {
-                    e.Graphics.Clear(Yuzey);
-                }
-                protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
-                {
-                    using (var k = new Pen(Altin))
-                        e.Graphics.DrawRectangle(k, 0, 0, e.AffectedBounds.Width - 1, e.AffectedBounds.Height - 1);
-                }
-            }
+            
         }
     }
 }
