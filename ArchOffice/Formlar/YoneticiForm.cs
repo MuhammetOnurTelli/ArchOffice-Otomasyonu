@@ -17,9 +17,18 @@ namespace ArchOffice.Formlar
         {
             InitializeComponent();
             btnRapolar.Text = "Raporlar";
+            SifreButonuEkle();
             Tema.Uygula(this);
             Duzenle();
             Arama.Ekle(dgvKullanicilar);
+        }
+        private Button btnSifirla;
+
+        private void SifreButonuEkle()
+        {
+            btnSifirla = new Button { Text = "Şifre Sıfırla" };
+            btnSifirla.Click += btnSifirla_Click;
+            Controls.Add(btnSifirla);
         }
         private void Duzenle()
         {
@@ -32,10 +41,11 @@ namespace ArchOffice.Formlar
             dgvKullanicilar.Size = new Size(ClientSize.Width - 32, ClientSize.Height - 50 - 80);
             dgvKullanicilar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
 
-            Button[] butonlar = { btnYenile, btnAktifPasif, btnRapolar, btnTalepler, btnProjeler };
+            Button[] butonlar = { btnYenile, btnAktifPasif, btnSifirla, btnRapolar, btnTalepler, btnProjeler }; ;
             int x = 16;
             int y = ClientSize.Height - 60;
             foreach (Button b in butonlar)
+
             {
                 b.Size = new Size(170, 40);
                 b.Location = new Point(x, y);
@@ -89,6 +99,25 @@ namespace ArchOffice.Formlar
         private void btnTalepler_Click(object sender, EventArgs e)
         {
             new TalepListeForm().ShowDialog();
+        }
+        private void btnSifirla_Click(object sender, EventArgs e)
+        {
+            if (dgvKullanicilar.CurrentRow == null)
+            {
+                Bildirim.Goster("Önce tablodan bir kullanıcı seçin.");
+                return;
+            }
+
+            var satir = dgvKullanicilar.CurrentRow;
+            string ad = satir.Cells["KullaniciAdi"].Value.ToString();
+            if (!Bildirim.Onayla(ad + " için geçici şifre oluşturulacak. Devam edilsin mi?")) return;
+
+            string gecici = "Gecici" + new Random().Next(1000, 10000);
+            Veriler.Calistir("UPDATE Kullanicilar SET SifreHash = @s WHERE Id = @id",
+                new SQLiteParameter("@s", Sifreleme.Hashle(gecici)),
+                new SQLiteParameter("@id", Convert.ToInt32(satir.Cells["Id"].Value)));
+
+            Bildirim.Goster(ad + " için geçici şifre: " + gecici + "\nKullanıcıya iletin, girişten sonra değiştirmesini söyleyin.");
         }
     }
 }

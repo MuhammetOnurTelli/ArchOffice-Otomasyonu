@@ -7,8 +7,14 @@ namespace ArchOffice
     {
         // Demo projeleri yalnızca bir kez eklenir (Ad "[Demo]" ile başlar).
         public static void Ekle()
-        {
-            if (Veriler.Getir("SELECT Id FROM Projeler WHERE Ad LIKE '[[]Demo]%'").Rows.Count > 0) return;
+
+        {// Önceki hatadan kalan çift demo kayıtlarını temizle (her Ad için en eski kayıt kalır)
+            string tekrar = "SELECT Id FROM Projeler WHERE substr(Ad, 1, 6) = '[Demo]' AND Id NOT IN (SELECT MIN(Id) FROM Projeler WHERE substr(Ad, 1, 6) = '[Demo]' GROUP BY Ad)";
+            Veriler.Calistir("DELETE FROM Odemeler WHERE ProjeId IN (" + tekrar + ")");
+            Veriler.Calistir("DELETE FROM Projeler WHERE Id IN (" + tekrar + ")");
+            Veriler.Calistir("DELETE FROM Odemeler WHERE Aciklama = 'Demo ödeme' AND Id NOT IN (SELECT MIN(Id) FROM Odemeler WHERE Aciklama = 'Demo ödeme' GROUP BY ProjeId, Tutar, Tarih)");
+
+            if (Veriler.Getir("SELECT Id FROM Projeler WHERE substr(Ad, 1, 6) = '[Demo]'").Rows.Count > 0) return;
 
             DataTable m = Veriler.Getir("SELECT Id FROM Musteriler ORDER BY Id LIMIT 1");
             DataTable a = Veriler.Getir("SELECT Id FROM Kullanicilar WHERE KullaniciAdi = 'selim'");
