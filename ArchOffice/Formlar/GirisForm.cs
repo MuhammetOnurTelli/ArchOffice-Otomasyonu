@@ -61,7 +61,19 @@ namespace ArchOffice.Formlar
             lblHata.AutoSize = false;
             lblHata.TextAlign = ContentAlignment.MiddleCenter;
             lblHata.SetBounds(0, 410, 800, 24);
-
+            var btnSifre = new Button
+            {
+                Text = "Şifre Değiştir",
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Tema.Zemin,
+                ForeColor = Tema.Altin,
+                Cursor = Cursors.Hand,
+                Bounds = new Rectangle(x, lblHata.Bottom + 6, w, btnUyeOl.Height)
+            };
+            btnSifre.FlatAppearance.BorderColor = Tema.Altin;
+            btnSifre.Click += (s, e) => new SifreForm().ShowDialog();
+            Controls.Add(btnSifre);
+            ClientSize = new Size(ClientSize.Width, Math.Max(ClientSize.Height, btnSifre.Bottom + 16));
             AcceptButton = btnGiris;
         }
 
