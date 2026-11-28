@@ -63,6 +63,9 @@
     <Compile Include="Formlar\AsamaForm.Designer.cs">
       <DependentUpon>AsamaForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formlar\DashboardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Formlar\GirisForm.cs">
       <SubType>Form</SubType>
     </Compile>

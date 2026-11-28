@@ -214,7 +214,7 @@ namespace ArchOffice
                     }
                 }
             }
-            private ToolStripDropDown acilir;
+            
 
             private void Ac()
             {

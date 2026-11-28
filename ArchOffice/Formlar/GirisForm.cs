@@ -102,7 +102,7 @@ namespace ArchOffice.Formlar
             {
                 txtSifre.Text = "";
                 Hide();
-                new YoneticiForm().ShowDialog();
+                new DashboardForm().ShowDialog();
                 Show();
             }
             else
