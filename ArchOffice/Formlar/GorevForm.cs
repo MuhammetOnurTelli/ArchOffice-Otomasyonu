@@ -16,7 +16,6 @@ namespace ArchOffice.Formlar
         public GorevForm()
         {
             InitializeComponent();
-            GorevleriYukle();
             Tema.Uygula(this);
         }
         private int _projeId;
@@ -38,7 +37,7 @@ namespace ArchOffice.Formlar
 
         private void GorevForm_Load(object sender, EventArgs e)
         {
-
+            GorevleriYukle();
         }
 
         private void dateTimePicker1_ValueChanged(object sender, EventArgs e)

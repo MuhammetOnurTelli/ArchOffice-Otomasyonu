@@ -29,6 +29,23 @@ namespace ArchOffice.Formlar
                 new DosyaForm(Convert.ToInt32(dgvProjeler.CurrentRow.Cells["Id"].Value)).ShowDialog();
             };
             Controls.Add(btnDosyalar);
+            Shown += (s, e) =>
+            {
+                var dt = Veriler.Getir(
+                    @"SELECT g.Baslik, p.Ad, g.SonTarih, g.SonTarih < date('now','localtime') AS Gecikti
+          FROM Gorevler g JOIN Projeler p ON p.Id = g.ProjeId
+          WHERE p.MimarId = @m AND g.Durum <> 'Tamamlandı'
+            AND g.SonTarih <= date('now','localtime','+7 day')
+          ORDER BY g.SonTarih",
+                    new SQLiteParameter("@m", CurrentUser.Id));
+                if (dt.Rows.Count == 0) return;
+
+                string mesaj = "";
+                foreach (DataRow r in dt.Rows)
+                    mesaj += (Convert.ToInt32(r["Gecikti"]) == 1 ? "GECİKTİ: " : "Yaklaşıyor: ")
+                           + r["Baslik"] + " (" + r["Ad"] + ", " + r["SonTarih"] + ")\n";
+                Bildirim.Goster(mesaj, "Görev Hatırlatması");
+            };
             Tema.Uygula(this);
 
             lblHosgeldin.Font = Tema.Baslik;

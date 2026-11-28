@@ -68,6 +68,10 @@ namespace ArchOffice
         }
         public static void VarsayilanMimarEkle()
         {
+            if (Getir("SELECT Id FROM Kullanicilar WHERE KullaniciAdi = 'selim'").Rows.Count == 0)
+                Calistir("INSERT INTO Kullanicilar (KullaniciAdi, SifreHash, Rol, AdSoyad, Aktif) VALUES ('selim', @s, 'Mimar', 'Selim', 1)",
+                    new SQLiteParameter("@s", Sifreleme.Hashle("selim123")));
+
             DataTable dt = Getir(
                 "SELECT Id FROM Kullanicilar WHERE KullaniciAdi = @k",
                 new SQLiteParameter("@k", "mimar1"));
