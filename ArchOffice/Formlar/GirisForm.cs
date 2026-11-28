@@ -16,6 +16,53 @@ namespace ArchOffice.Formlar
         public GirisForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
+            Duzenle();
+        }
+        private void Duzenle()
+        {
+            int x = 250, w = 300;
+
+            Controls.Add(new Label
+            {
+                Text = "ARCHOFFICE",
+                Font = new Font("Segoe UI", 28F, FontStyle.Bold),
+                ForeColor = Tema.Altin,
+                AutoSize = false,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Bounds = new Rectangle(0, 50, 800, 60)
+            });
+            Controls.Add(new Label
+            {
+                Text = "Mimarlık Ofisi Yönetim Sistemi",
+                ForeColor = Tema.Soluk,
+                AutoSize = false,
+                TextAlign = ContentAlignment.MiddleCenter,
+                Bounds = new Rectangle(0, 110, 800, 25)
+            });
+
+            lblKullanici.Location = new Point(x, 160);
+            txtKullaniciAdi.Font = new Font("Segoe UI", 12F);
+            txtKullaniciAdi.SetBounds(x, 185, w, 30);
+
+            lblSifre.Location = new Point(x, 235);
+            txtSifre.Font = new Font("Segoe UI", 12F);
+            txtSifre.SetBounds(x, 260, w, 30);
+
+            btnGiris.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnGiris.SetBounds(x, 315, w, 40);
+
+            btnUyeOl.BackColor = Tema.Zemin;
+            btnUyeOl.ForeColor = Tema.Altin;
+            btnUyeOl.FlatAppearance.BorderSize = 1;
+            btnUyeOl.FlatAppearance.BorderColor = Tema.Altin;
+            btnUyeOl.SetBounds(x, 365, w, 36);
+
+            lblHata.AutoSize = false;
+            lblHata.TextAlign = ContentAlignment.MiddleCenter;
+            lblHata.SetBounds(0, 410, 800, 24);
+
+            AcceptButton = btnGiris;
         }
 
         private void GirisForm_Load(object sender, EventArgs e)

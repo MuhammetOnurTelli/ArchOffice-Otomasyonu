@@ -16,6 +16,14 @@ namespace ArchOffice.Formlar
         public MimarForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
+
+            lblHosgeldin.Font = Tema.Baslik;
+            lblHosgeldin.ForeColor = Tema.Altin;
+
+            dgvProjeler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            foreach (Control c in new Control[] { btnYenile, btnCikis, btnAsamalar, btnGorevler, btnTeklif, btnTalepler })
+                c.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
         }
 
         private void MimarForm_Load(object sender, EventArgs e)

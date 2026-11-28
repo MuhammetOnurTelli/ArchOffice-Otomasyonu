@@ -16,6 +16,7 @@ namespace ArchOffice.Formlar
         public UyeOlForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
         }
 
         private void label1_Click(object sender, EventArgs e)

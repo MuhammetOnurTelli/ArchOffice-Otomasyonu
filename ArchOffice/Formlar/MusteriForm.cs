@@ -16,6 +16,14 @@ namespace ArchOffice.Formlar
         public MusteriForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
+
+            lblHosgeldin.Font = Tema.Baslik;
+            lblHosgeldin.ForeColor = Tema.Altin;
+
+            dgvProjeler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            foreach (Control c in new Control[] { btnYeniProje, btnYenile, btnCikis, btnTakip, btnTalep })
+                c.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
         }
 
         private void label1_Click(object sender, EventArgs e)

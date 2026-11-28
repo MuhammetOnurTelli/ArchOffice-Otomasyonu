@@ -16,7 +16,7 @@ namespace ArchOffice.Formlar
         public AsamaForm()
         {
             InitializeComponent();
-
+            Tema.Uygula(this);
         }
         private int _projeId;
 

@@ -16,6 +16,14 @@ namespace ArchOffice.Formlar
         public YoneticiProjeForm()
         {
             InitializeComponent();
+            Tema.Uygula(this);
+
+            lblBaslik.Font = Tema.Baslik;
+            lblBaslik.ForeColor = Tema.Altin;
+
+            dgvProjeler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            foreach (Control c in new Control[] { btnOnayla, btnReddet, btnYenile, cmbMimar, btnMimarAta, btnOdemeler })
+                c.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
         }
 
         private void label1_Click(object sender, EventArgs e)
