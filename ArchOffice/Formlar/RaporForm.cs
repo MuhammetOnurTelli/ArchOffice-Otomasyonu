@@ -44,7 +44,7 @@ namespace ArchOffice.Formlar
 
             object odeme = Veriler.Getir("SELECT SUM(Tutar) AS T FROM Odemeler").Rows[0]["T"];
             lblOdeme.Text = (odeme == DBNull.Value ? 0m : Convert.ToDecimal(odeme)).ToString("N0") + " TL";
-            ClientSize = new Size(860, 321);
+            ClientSize = new Size(860, 600);
             var grafik = new Chart { Location = new Point(420, 20), Size = new Size(420, 280), BackColor = Tema.Yuzey };
             var alan = new ChartArea { BackColor = Tema.Yuzey };
             grafik.ChartAreas.Add(alan);
@@ -55,6 +55,23 @@ namespace ArchOffice.Formlar
                 seri.Points.AddXY(r["Durum"].ToString(), Convert.ToInt32(r["S"]));
             grafik.Series.Add(seri);
             Controls.Add(grafik);
+            var grafik2 = new Chart { Location = new Point(30, btnKapat.Bottom + 15), Size = new Size(810, 260), BackColor = Tema.Yuzey };
+            var alan2 = new ChartArea { BackColor = Tema.Yuzey };
+            alan2.AxisX.LabelStyle.ForeColor = Tema.Yazi;
+            alan2.AxisY.LabelStyle.ForeColor = Tema.Yazi;
+            alan2.AxisX.LineColor = Tema.Yazi;
+            alan2.AxisY.LineColor = Tema.Yazi;
+            alan2.AxisX.MajorGrid.Enabled = false;
+            alan2.AxisY.MajorGrid.LineColor = Color.FromArgb(60, 60, 60);
+            grafik2.ChartAreas.Add(alan2);
+            grafik2.Titles.Add(new Title("Aylık toplam ödeme (TL)", Docking.Top, new Font("Segoe UI", 11F), Tema.Altin));
+            var seri2 = new Series { ChartType = SeriesChartType.Column, Color = Tema.Altin, IsValueShownAsLabel = true, LabelForeColor = Tema.Yazi, LabelFormat = "N0" };
+            foreach (DataRow r in Veriler.Getir("SELECT substr(Tarih, 1, 7) AS Ay, SUM(Tutar) AS T FROM Odemeler WHERE Tarih IS NOT NULL GROUP BY Ay ORDER BY Ay").Rows)
+                seri2.Points.AddXY(r["Ay"].ToString(), Convert.ToDouble(r["T"]));
+            grafik2.Series.Add(seri2);
+            Controls.Add(grafik2);
+            btnKapat.BringToFront();
+            ClientSize = new Size(860, grafik2.Bottom + 20);
         }
 
         private void btnKapat_Click(object sender, EventArgs e)
