@@ -17,6 +17,7 @@ namespace ArchOffice.Formlar
         {
             InitializeComponent();
             Tema.Uygula(this);
+            Arama.Ekle(dgvProjeler);
 
             lblBaslik.Font = Tema.Baslik;
             lblBaslik.ForeColor = Tema.Altin;

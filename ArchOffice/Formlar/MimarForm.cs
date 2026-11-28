@@ -29,6 +29,7 @@ namespace ArchOffice.Formlar
                 new DosyaForm(Convert.ToInt32(dgvProjeler.CurrentRow.Cells["Id"].Value)).ShowDialog();
             };
             Controls.Add(btnDosyalar);
+            Arama.Ekle(dgvProjeler);
             Shown += (s, e) =>
             {
                 var dt = Veriler.Getir(

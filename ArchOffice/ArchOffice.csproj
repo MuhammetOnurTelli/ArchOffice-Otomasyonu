@@ -220,6 +220,7 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Siniflar\Arama.cs" />
     <Compile Include="Siniflar\Bildirim.cs" />
     <Compile Include="Siniflar\CurrentUser.cs" />
     <Compile Include="Siniflar\DosyaDeposu.cs" />
