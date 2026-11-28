@@ -51,7 +51,7 @@ namespace ArchOffice
             };
         }
 
-        private static void Boya(Control ana)
+        public static void Boya(Control ana)
         {
             foreach (Control c in ana.Controls)
             {
