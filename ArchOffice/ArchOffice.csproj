@@ -135,6 +135,9 @@
     <Compile Include="Formlar\GorevForm.Designer.cs">
       <DependentUpon>GorevForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Formlar\IslemGecmisiForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Formlar\MimarForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -221,6 +224,7 @@
     <Compile Include="Siniflar\CurrentUser.cs" />
     <Compile Include="Siniflar\DemoVeri.cs" />
     <Compile Include="Siniflar\DosyaDeposu.cs" />
+    <Compile Include="Siniflar\IslemGecmisi.cs" />
     <Compile Include="Siniflar\Sifreleme.cs" />
     <Compile Include="Siniflar\TeklifPdf.cs" />
     <Compile Include="Siniflar\Tema.cs" />

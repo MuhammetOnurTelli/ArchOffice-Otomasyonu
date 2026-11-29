@@ -22,6 +22,7 @@ namespace ArchOffice
             Veriler.VarsayilanMimarEkle();
             Veriler.VarsayilanMalzemeleriEkle();
             DemoVeri.Ekle();
+            IslemGecmisi.TabloHazirla();
             Application.Run(new Formlar.GirisForm());
         }
     }

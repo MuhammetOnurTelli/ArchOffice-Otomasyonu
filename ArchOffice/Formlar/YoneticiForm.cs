@@ -116,6 +116,7 @@ namespace ArchOffice.Formlar
             Veriler.Calistir("UPDATE Kullanicilar SET SifreHash = @s WHERE Id = @id",
                 new SQLiteParameter("@s", Sifreleme.Hashle(gecici)),
                 new SQLiteParameter("@id", Convert.ToInt32(satir.Cells["Id"].Value)));
+            IslemGecmisi.Kaydet("Şifre sıfırlandı", ad);
 
             Bildirim.Goster(ad + " için geçici şifre: " + gecici + "\nKullanıcıya iletin, girişten sonra değiştirmesini söyleyin.");
         }

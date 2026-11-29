@@ -110,6 +110,7 @@ namespace ArchOffice.Formlar
                 new SQLiteParameter("@d", DateTime.Now.ToString("yyyy-MM-dd")),
                 new SQLiteParameter("@tur", cmbTur.SelectedItem.ToString()),
                 new SQLiteParameter("@a", txtAciklama.Text.Trim()));
+            IslemGecmisi.Kaydet("Ödeme eklendi", tutar.ToString("N0") + " TL (Proje Id: " + _projeId + ")");
 
             txtTutar.Text = "";
             txtAciklama.Text = "";

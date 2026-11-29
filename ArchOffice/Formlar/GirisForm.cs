@@ -110,6 +110,7 @@ namespace ArchOffice.Formlar
             CurrentUser.KullaniciAdi = kullanici;
             CurrentUser.AdSoyad = tablo.Rows[0]["AdSoyad"].ToString();
             CurrentUser.Rol = rol;
+            IslemGecmisi.Kaydet("Giriş", rol);
             if (rol == "Yönetici")
             {
                 txtSifre.Text = "";

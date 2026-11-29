@@ -84,6 +84,7 @@ namespace ArchOffice.Formlar
                 DosyaDeposu.Sil(Convert.ToInt32(dgv.CurrentRow.Cells["Id"].Value),
                     dgv.CurrentRow.Cells["KayitYolu"].Value.ToString());
                 Doldur();
+                IslemGecmisi.Kaydet("Dosya silindi", ad);
                 Bildirim.Goster("Dosya silindi.");
             }
             catch (Exception ex)

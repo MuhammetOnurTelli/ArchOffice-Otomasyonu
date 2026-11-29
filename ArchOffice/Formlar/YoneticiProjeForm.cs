@@ -22,7 +22,7 @@ namespace ArchOffice.Formlar
 
             lblBaslik.Font = Tema.Baslik;
             lblBaslik.ForeColor = Tema.Altin;
-            CsvAktar.ButonEkle(dgvProjeler, new Point(lblBaslik.Right + 20, lblBaslik.Top + (lblBaslik.Height - 28) / 2), "Projeler");
+
 
             dgvProjeler.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             foreach (Control c in new Control[] { btnOnayla, btnReddet, btnYenile, cmbMimar, btnMimarAta, btnOdemeler })
@@ -54,6 +54,7 @@ namespace ArchOffice.Formlar
                 "UPDATE Projeler SET Durum = @durum WHERE Id = @id",
                 new SQLiteParameter("@durum", yeniDurum),
                 new SQLiteParameter("@id", projeId));
+            IslemGecmisi.Kaydet("Proje durumu: " + yeniDurum, dgvProjeler.CurrentRow.Cells["Ad"].Value.ToString());
 
             ProjeleriYukle();
         }
@@ -110,6 +111,7 @@ namespace ArchOffice.Formlar
                 "UPDATE Projeler SET MimarId = @mimar WHERE Id = @id",
                 new SQLiteParameter("@mimar", mimarId),
                 new SQLiteParameter("@id", projeId));
+            IslemGecmisi.Kaydet("Mimar atandı", dgvProjeler.CurrentRow.Cells["Ad"].Value + " → " + cmbMimar.Text);
 
             Bildirim.Goster("Mimar atandı.");
             ProjeleriYukle();

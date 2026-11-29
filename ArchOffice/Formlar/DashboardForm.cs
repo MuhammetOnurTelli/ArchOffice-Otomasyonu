@@ -37,6 +37,15 @@ namespace ArchOffice.Formlar
             btnAyar.Click += (s, e) => new AyarForm().ShowDialog();
             alt.Controls.Add(btnAyar);
 
+            var btnGecmis = new Button
+            {
+                Text = "İşlem Geçmişi",
+                Size = btnCikis.Size,
+                Location = new Point(btnAyar.Right + (btnCikis.Left - btnYenile.Right), btnCikis.Top)
+            };
+            btnGecmis.Click += (s, e) => new IslemGecmisiForm().ShowDialog();
+            alt.Controls.Add(btnGecmis);
+
             var kartlar = new TableLayoutPanel { Dock = DockStyle.Top, Height = 120, ColumnCount = 4, RowCount = 1 };
             for (int i = 0; i < 4; i++) kartlar.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
             kartlar.Controls.Add(Kart("Aktif proje", out lblAktif), 0, 0);
